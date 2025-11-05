@@ -1,0 +1,36 @@
+# Development Dockerfile for inzo-map
+FROM node:18-alpine
+
+# Install necessary packages for building native modules
+RUN apk add --no-cache \
+    python3 \
+    make \
+    g++ \
+    sqlite \
+    && ln -sf python3 /usr/bin/python
+
+# Set working directory
+WORKDIR /app
+
+# Copy package files
+COPY package*.json ./
+
+# Install all dependencies (including dev dependencies)
+RUN npm install --no-audit --no-fund
+
+# Copy source code
+COPY . .
+
+# Create data directory for MBTiles files
+RUN mkdir -p /data && chmod 777 /data
+
+# Set environment variables
+ENV NODE_ENV=development
+ENV MBTILES_DATA_DIR=/data
+
+# Expose port
+EXPOSE 3300
+
+# Start the application in development mode with hot reload
+CMD ["npm", "run", "dev"]
+
