@@ -24,7 +24,7 @@ class MapServer {
     this.app = express();
     this.port = parseInt(process.env.PORT || '4000', 10);
     this.tileService = new TileService();
-    
+
     this.setupMiddleware();
     this.setupRoutes();
     this.setupErrorHandling();
@@ -33,7 +33,7 @@ class MapServer {
   private setupMiddleware(): void {
     // Security middleware
     this.app.use(helmet());
-    
+
     // CORS middleware for all origins - centralized header management
     this.app.use(cors({
       methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH', 'OPTIONS'],
@@ -111,7 +111,7 @@ class MapServer {
     this.httpServer = http.createServer(this.app);
 
     this.httpServer.listen(this.port, () => {
-      console.log(`🚀 Map server running on port ${this.port}`);
+      console.log(`🚀 Kulture Map server running on port ${this.port}`);
       console.log(`📡 Environment: ${process.env.NODE_ENV || 'development'}`);
       console.log(`📄 Style URL: http://52.39.201.82:${this.port}/style.json`);
       console.log(`🗺️  Tiles URL: http://52.39.201.82:${this.port}/tiles/{z}/{x}/{y}.pbf`);
