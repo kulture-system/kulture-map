@@ -626,5 +626,72 @@ curl http://localhost:3300/health  # Health check
 
 ---
 
+
 For more details, see the main [DEPLOY.md](../DEPLOY.md) file.
+
+---
+
+## Environment Debugging
+
+### Issue: `add-apt-repository` Command Not Found
+
+**Symptoms:**
+- Running `sudo add-apt-repository ppa:certbot/certbot` fails with "command not found".
+
+**Cause:**
+- The server is running **Debian 12 (Bookworm)**, which:
+  1. Does not include `add-apt-repository` by default (it's part of `software-properties-common`).
+  2. Does not use Ubuntu PPAs (Personal Package Archives).
+
+**Resolution Steps:**
+
+1. **Verify Operating System:**
+   ```bash
+   cat /etc/os-release
+   # Output confirms Debian GNU/Linux 12 (bookworm)
+   ```
+
+2. **Install Missing Utilities:**
+   To get `add-apt-repository` (though not needed for Debian repositories, it's good to have):
+   ```bash
+   sudo apt-get update && sudo apt-get install -y software-properties-common
+   ```
+
+3. **Install Certbot from Official Debian Repositories:**
+   Instead of adding an external Ubuntu PPA, use the official packages provided by Debian:
+   ```bash
+   sudo apt-get install -y certbot python3-certbot-nginx
+   ```
+
+4. **Verification:**
+   ```bash
+   certbot --version
+   # Should output version number (e.g., certbot 2.1.0)
+   ```
+
+5. **Requesting an SSL Certificate:**
+   Run the Nginx plugin to automatically configure SSL:
+   ```bash
+   sudo certbot --nginx -d map.kulture-africa.com
+   ```
+   - Select `2` to redirect HTTP to HTTPS if prompted.
+   - This command modifies `/etc/nginx/sites-available/kulture-map` automatically.
+
+6. **Managing Renewals:**
+   Certbot on Debian automatically sets up a systemd timer for renewal.
+
+   **Test auto-renewal:**
+   ```bash
+   sudo certbot renew --dry-run
+   ```
+
+   **Manually renew all certificates:**
+   ```bash
+   sudo certbot renew
+   ```
+
+   **Check the renewal timer status:**
+   ```bash
+   sudo systemctl status certbot.timer
+   ```
 

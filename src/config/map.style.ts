@@ -255,6 +255,19 @@ export const mapStyleLayers = [
     type: 'fill',
   },
   {
+    id: 'building-3d',
+    type: 'fill-extrusion',
+    source: 'africa-source',
+    'source-layer': 'building',
+    minzoom: 14,
+    paint: {
+      'fill-extrusion-color': 'hsl(34, 12%, 85%)',
+      'fill-extrusion-height': ['get', 'render_height'],
+      'fill-extrusion-base': ['get', 'render_min_height'],
+      'fill-extrusion-opacity': 0.8,
+    },
+  },
+  {
     filter: ['==', '$type', 'Point'],
     id: 'housenumber',
     layout: {
@@ -594,6 +607,42 @@ export const mapStyleLayers = [
     source: 'africa-source',
     'source-layer': 'boundary',
     type: 'line',
+  },
+  {
+    id: 'water_name',
+    type: 'symbol',
+    source: 'africa-source',
+    'source-layer': 'water_name',
+    filter: ['==', '$type', 'Point'],
+    layout: {
+      'text-field': '{name:latin}\n{name:nonlatin}',
+      'text-font': ['Noto Sans Regular'],
+      'text-size': 12,
+      'text-anchor': 'center',
+    },
+    paint: {
+      'text-color': 'hsl(205, 56%, 43%)',
+      'text-halo-color': 'rgba(255,255,255,0.7)',
+      'text-halo-width': 1,
+    },
+  },
+  {
+    id: 'mountain_peak',
+    type: 'symbol',
+    source: 'africa-source',
+    'source-layer': 'mountain_peak',
+    layout: {
+      'text-field': '{name:latin}\n{elevation_m}m',
+      'text-font': ['Noto Sans Regular'],
+      'text-size': 10,
+      'text-anchor': 'bottom',
+      'text-offset': [0, -0.5],
+    },
+    paint: {
+      'text-color': '#666',
+      'text-halo-color': 'rgba(255,255,255,0.8)',
+      'text-halo-width': 1,
+    },
   },
   {
     filter: [
